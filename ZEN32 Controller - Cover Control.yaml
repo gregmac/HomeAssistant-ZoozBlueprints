@@ -184,13 +184,13 @@ action:
         value_template: "{{ trigger.event.event_type == 'automation_reloaded' }}"
     then:
       - alias: "zwavejs: Disable local programming to allow 3-press actions. Requires Firmware 10.0+"
-        service: zwave_js.set_config_parameter
+        action: zwave_js.set_config_parameter
         continue_on_error: true # avoid failure for older firmware
         target: { device_id: !input device_id } 
         data: { parameter: "{{ const_local_programming_param }}", value: "{{ const_local_programming_disable }}" }
         
       - alias: "zwavejs: Don't flash indicators. Requires Firmware 10.20+"
-        service: zwave_js.set_config_parameter
+        action: zwave_js.set_config_parameter
         continue_on_error: true # avoid failure for older firmware
         target: { device_id: !input device_id } 
         data: { parameter: "{{ const_led_settings_param }}", value: "{{ const_led_settings_disable }}" }
@@ -216,11 +216,11 @@ action:
                 sequence: 
                   - parallel: 
                       - alias: Set ZEN32 indicator LED color
-                        service: zwave_js.set_config_parameter 
+                        action: zwave_js.set_config_parameter 
                         target: { device_id: !input device_id }
                         data: { parameter: "{{ led_indicator_color_param }}", value: !input all_closed_color }
                       - alias: Set ZEN32 indicator LED mode
-                        service: zwave_js.set_config_parameter 
+                        action: zwave_js.set_config_parameter 
                         target: { device_id: !input device_id }
                         data: { parameter: "{{ led_indicator_mode_param }}", value: "{{ all_closed_led_mode }}" }
 
@@ -229,11 +229,11 @@ action:
                 sequence:
                   - parallel: 
                     - alias: Set ZEN32 indicator LED color
-                      service: zwave_js.set_config_parameter 
+                      action: zwave_js.set_config_parameter 
                       target: {device_id: !input device_id}
                       data: { parameter: "{{ led_indicator_color_param }}", value: !input any_open_color }
                     - alias: Set ZEN32 indicator LED mode
-                      service: zwave_js.set_config_parameter
+                      action: zwave_js.set_config_parameter
                       target: { device_id: !input device_id }
                       data: { parameter: '{{ led_indicator_mode_param }}', value: '{{ any_open_led_mode }}' }
 
@@ -243,28 +243,28 @@ action:
         conditions: "{{ trigger.event.data.device_id == device_id and trigger.event.data.property_key_name == scene_button and trigger.event.data.value == 'KeyHeldDown' }}"
         sequence: 
           - parallel:
-              - { service: cover.close_cover, target: { entity_id: !input cover1 } }
-              - { service: cover.close_cover, target: { entity_id: !input cover2 } }
-              - { service: cover.close_cover, target: { entity_id: !input cover3 } }
-              - { service: cover.close_cover, target: { entity_id: !input cover4 } }
-              - { service: cover.close_cover, target: { entity_id: !input cover5 } }
+              - { action: cover.close_cover, target: { entity_id: !input cover1 } }
+              - { action: cover.close_cover, target: { entity_id: !input cover2 } }
+              - { action: cover.close_cover, target: { entity_id: !input cover3 } }
+              - { action: cover.close_cover, target: { entity_id: !input cover4 } }
+              - { action: cover.close_cover, target: { entity_id: !input cover5 } }
 
       - alias: 'Controller 1x: Toggle cover 1'
         conditions: "{{ trigger.event.data.device_id == device_id and trigger.event.data.property_key_name == scene_button and trigger.event.data.value == 'KeyPressed' }}"
-        sequence: [ { service: cover.toggle, target: { entity_id: !input cover1 } } ]
+        sequence: [ { action: cover.toggle, target: { entity_id: !input cover1 } } ]
 
       - alias: 'Controller 2x: Toggle cover 2'
         conditions: "{{ trigger.event.data.device_id == device_id and trigger.event.data.property_key_name == scene_button and trigger.event.data.value == 'KeyPressed2x' }}"
-        sequence: [ { service: cover.toggle, target: { entity_id: !input cover2 } } ]
+        sequence: [ { action: cover.toggle, target: { entity_id: !input cover2 } } ]
         
       - alias: 'Controller 3x: Toggle cover 3'
         conditions: "{{ trigger.event.data.device_id == device_id and trigger.event.data.property_key_name == scene_button and trigger.event.data.value == 'KeyPressed3x' }}"
-        sequence: [ { service: cover.toggle, target: { entity_id: !input cover3 } } ]
+        sequence: [ { action: cover.toggle, target: { entity_id: !input cover3 } } ]
         
       - alias: 'Controller 4x: Toggle cover 4'
         conditions: "{{ trigger.event.data.device_id == device_id and trigger.event.data.property_key_name == scene_button and trigger.event.data.value == 'KeyPressed4x' }}"
-        sequence: [ { service: cover.toggle, target: { entity_id: !input cover4 } } ]
+        sequence: [ { action: cover.toggle, target: { entity_id: !input cover4 } } ]
         
       - alias: 'Controller 5x: Toggle cover 5'
         conditions: "{{ trigger.event.data.device_id == device_id and trigger.event.data.property_key_name == scene_button and trigger.event.data.value == 'KeyPressed5x' }}"
-        sequence: [ { service: cover.toggle, target: { entity_id: !input cover5 } } ]
+        sequence: [ { action: cover.toggle, target: { entity_id: !input cover5 } } ]

@@ -315,7 +315,7 @@ action:
         value_template: "{{ trigger.event.event_type == 'automation_reloaded' }}"
     then:
       - alias: "zwavejs: Don't flash indicators. Requires Firmware 10.20+"
-        service: zwave_js.set_config_parameter
+        action: zwave_js.set_config_parameter
         continue_on_error: true # avoid failure for older firmware
         target: { device_id: !input device_id }
         data: { parameter: "{{ const_led_settings_param }}", value: "{{ const_led_settings_disable }}" }
@@ -345,11 +345,11 @@ action:
                 sequence: 
                   - parallel: 
                       - alias: Set ZEN32 indicator LED color
-                        service: zwave_js.set_config_parameter 
+                        action: zwave_js.set_config_parameter 
                         target: { device_id: !input device_id }
                         data: { parameter: "{{ led_indicator_color_param }}", value: !input scene_active_color }
                       - alias: Set ZEN32 indicator LED state
-                        service: zwave_js.set_config_parameter 
+                        action: zwave_js.set_config_parameter 
                         target: { device_id: !input device_id }
                         data: { parameter: "{{ led_indicator_mode_param }}", value: "{{ scene_active_led_mode }}" }
 
@@ -358,11 +358,11 @@ action:
                 sequence:
                   - parallel: 
                       - alias: Set ZEN32 indicator LED color
-                        service: zwave_js.set_config_parameter 
+                        action: zwave_js.set_config_parameter 
                         target: { device_id: !input device_id }
                         data: { parameter: "{{ led_indicator_color_param }}", value: !input any_on_color }
                       - alias: Turn on ZEN32 indicator LED
-                        service: zwave_js.set_config_parameter 
+                        action: zwave_js.set_config_parameter 
                         target: { device_id: !input device_id }
                         data: { parameter: "{{ led_indicator_mode_param }}", value: "{{ any_on_led_mode }}" }
 
@@ -371,11 +371,11 @@ action:
                 sequence:
                   - parallel: 
                     - alias: Set ZEN32 indicator LED color
-                      service: zwave_js.set_config_parameter 
+                      action: zwave_js.set_config_parameter 
                       target: {device_id: !input device_id}
                       data: { parameter: "{{ led_indicator_color_param }}", value: !input all_off_color }
                     - alias: Turn on ZEN32 indicator LED
-                      service: zwave_js.set_config_parameter
+                      action: zwave_js.set_config_parameter
                       target: { device_id: !input device_id }
                       data: { parameter: '{{ led_indicator_mode_param }}', value: '{{ all_off_led_mode }}' }
 
@@ -396,15 +396,15 @@ action:
           }}
         sequence: 
           - parallel:
-              - { service: light.turn_off, target: { entity_id: !input light1 }, data: { transition: !input transition_off } }
-              - { service: light.turn_off, target: { entity_id: !input light2 }, data: { transition: !input transition_off } }
-              - { service: light.turn_off, target: { entity_id: !input light3 }, data: { transition: !input transition_off } }
-              - { service: light.turn_off, target: { entity_id: !input light4 }, data: { transition: !input transition_off } }
-              - { service: light.turn_off, target: { entity_id: !input light5 }, data: { transition: !input transition_off } }
-              - { service: light.turn_off, target: { entity_id: !input light6 }, data: { transition: !input transition_off } }
-              - { service: light.turn_off, target: { entity_id: !input light7 }, data: { transition: !input transition_off } }
-              - { service: light.turn_off, target: { entity_id: !input light8 }, data: { transition: !input transition_off } }
-              - { service: light.turn_off, target: { entity_id: !input light9 }, data: { transition: !input transition_off } }
+              - { action: light.turn_off, target: { entity_id: !input light1 }, data: { transition: !input transition_off } }
+              - { action: light.turn_off, target: { entity_id: !input light2 }, data: { transition: !input transition_off } }
+              - { action: light.turn_off, target: { entity_id: !input light3 }, data: { transition: !input transition_off } }
+              - { action: light.turn_off, target: { entity_id: !input light4 }, data: { transition: !input transition_off } }
+              - { action: light.turn_off, target: { entity_id: !input light5 }, data: { transition: !input transition_off } }
+              - { action: light.turn_off, target: { entity_id: !input light6 }, data: { transition: !input transition_off } }
+              - { action: light.turn_off, target: { entity_id: !input light7 }, data: { transition: !input transition_off } }
+              - { action: light.turn_off, target: { entity_id: !input light8 }, data: { transition: !input transition_off } }
+              - { action: light.turn_off, target: { entity_id: !input light9 }, data: { transition: !input transition_off } }
 
       - alias: 'Controller button pressed twice: Turn on full'
         conditions: >-
@@ -415,15 +415,15 @@ action:
           }}
         sequence: 
           - parallel:
-              - { service: light.turn_on, target: { entity_id: !input light1 }, data: { brightness_pct: 100 } }
-              - { service: light.turn_on, target: { entity_id: !input light2 }, data: { brightness_pct: 100 } }
-              - { service: light.turn_on, target: { entity_id: !input light3 }, data: { brightness_pct: 100 } }
-              - { service: light.turn_on, target: { entity_id: !input light4 }, data: { brightness_pct: 100 } }
-              - { service: light.turn_on, target: { entity_id: !input light5 }, data: { brightness_pct: 100 } }
-              - { service: light.turn_on, target: { entity_id: !input light6 }, data: { brightness_pct: 100 } }
-              - { service: light.turn_on, target: { entity_id: !input light7 }, data: { brightness_pct: 100 } }
-              - { service: light.turn_on, target: { entity_id: !input light8 }, data: { brightness_pct: 100 } }
-              - { service: light.turn_on, target: { entity_id: !input light9 }, data: { brightness_pct: 100 } }
+              - { action: light.turn_on, target: { entity_id: !input light1 }, data: { brightness_pct: 100 } }
+              - { action: light.turn_on, target: { entity_id: !input light2 }, data: { brightness_pct: 100 } }
+              - { action: light.turn_on, target: { entity_id: !input light3 }, data: { brightness_pct: 100 } }
+              - { action: light.turn_on, target: { entity_id: !input light4 }, data: { brightness_pct: 100 } }
+              - { action: light.turn_on, target: { entity_id: !input light5 }, data: { brightness_pct: 100 } }
+              - { action: light.turn_on, target: { entity_id: !input light6 }, data: { brightness_pct: 100 } }
+              - { action: light.turn_on, target: { entity_id: !input light7 }, data: { brightness_pct: 100 } }
+              - { action: light.turn_on, target: { entity_id: !input light8 }, data: { brightness_pct: 100 } }
+              - { action: light.turn_on, target: { entity_id: !input light9 }, data: { brightness_pct: 100 } }
 
       - alias: 'Controller button once, or automation manually triggered: Activate scene'
         conditions: >-
@@ -438,12 +438,12 @@ action:
           }}
         sequence:
           - parallel:
-              - { service: light.turn_on, target: { entity_id: !input light1 }, data: { brightness_pct: !input light1_brightness, transition: !input transition_on } }
-              - { service: light.turn_on, target: { entity_id: !input light2 }, data: { brightness_pct: !input light2_brightness, transition: !input transition_on } }
-              - { service: light.turn_on, target: { entity_id: !input light3 }, data: { brightness_pct: !input light3_brightness, transition: !input transition_on } }
-              - { service: light.turn_on, target: { entity_id: !input light4 }, data: { brightness_pct: !input light4_brightness, transition: !input transition_on } }
-              - { service: light.turn_on, target: { entity_id: !input light5 }, data: { brightness_pct: !input light5_brightness, transition: !input transition_on } }
-              - { service: light.turn_on, target: { entity_id: !input light6 }, data: { brightness_pct: !input light6_brightness, transition: !input transition_on } }
-              - { service: light.turn_on, target: { entity_id: !input light7 }, data: { brightness_pct: !input light7_brightness, transition: !input transition_on } }
-              - { service: light.turn_on, target: { entity_id: !input light8 }, data: { brightness_pct: !input light8_brightness, transition: !input transition_on } }
-              - { service: light.turn_on, target: { entity_id: !input light9 }, data: { brightness_pct: !input light9_brightness, transition: !input transition_on } }
+              - { action: light.turn_on, target: { entity_id: !input light1 }, data: { brightness_pct: !input light1_brightness, transition: !input transition_on } }
+              - { action: light.turn_on, target: { entity_id: !input light2 }, data: { brightness_pct: !input light2_brightness, transition: !input transition_on } }
+              - { action: light.turn_on, target: { entity_id: !input light3 }, data: { brightness_pct: !input light3_brightness, transition: !input transition_on } }
+              - { action: light.turn_on, target: { entity_id: !input light4 }, data: { brightness_pct: !input light4_brightness, transition: !input transition_on } }
+              - { action: light.turn_on, target: { entity_id: !input light5 }, data: { brightness_pct: !input light5_brightness, transition: !input transition_on } }
+              - { action: light.turn_on, target: { entity_id: !input light6 }, data: { brightness_pct: !input light6_brightness, transition: !input transition_on } }
+              - { action: light.turn_on, target: { entity_id: !input light7 }, data: { brightness_pct: !input light7_brightness, transition: !input transition_on } }
+              - { action: light.turn_on, target: { entity_id: !input light8 }, data: { brightness_pct: !input light8_brightness, transition: !input transition_on } }
+              - { action: light.turn_on, target: { entity_id: !input light9 }, data: { brightness_pct: !input light9_brightness, transition: !input transition_on } }

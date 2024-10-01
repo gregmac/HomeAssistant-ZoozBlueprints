@@ -69,7 +69,7 @@ action:
         sequence:
           # enable scene control
           - alias: "zwavejs: Enable scene control"
-            service: zwave_js.set_config_parameter
+            action: zwave_js.set_config_parameter
             target: { device_id: !input device_id }
             data: { parameter: 5, value: 1 }
 
@@ -79,7 +79,7 @@ action:
                 value_template: "{{ '!input local_control' != 'undefined' }}"
             then:
               - alias: "zwavejs: Setup local control"
-                service: zwave_js.set_config_parameter
+                action: zwave_js.set_config_parameter
                 target: { device_id: !input device_id }
                 data: { parameter: 6, value: !input local_control }
 

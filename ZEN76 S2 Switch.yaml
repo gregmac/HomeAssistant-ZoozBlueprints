@@ -92,12 +92,12 @@ action:
       - conditions: "{{ ('event' in trigger) and trigger.event.event_type == 'automation_reloaded' }}"
         sequence:
           - alias: "zwavejs: Enable scene control"
-            service: zwave_js.set_config_parameter
+            action: zwave_js.set_config_parameter
             target: { device_id: !input device_id }
             data: { parameter: "{{ const_scene_control_param }}", value: "{{ const_scene_control_enable }}" }
 
           - alias: "zwavejs: Disable local programming to allow 3-press actions. Requires Firmware 10.0+"
-            service: zwave_js.set_config_parameter
+            action: zwave_js.set_config_parameter
             continue_on_error: true # avoid failure for older firmware
             target: { device_id: !input device_id } 
             data: { parameter: "{{ const_local_programming_param }}", value: "{{ const_local_programming_disable }}" }
@@ -108,7 +108,7 @@ action:
                 value_template: "{{ '!input local_control' != 'undefined' }}"
             then:
               - alias: "zwavejs: Setup local control"
-                service: zwave_js.set_config_parameter
+                action: zwave_js.set_config_parameter
                 target: { device_id: !input device_id }
                 data: { parameter: "{{ const_local_control_param }}", value: !input local_control }
 
