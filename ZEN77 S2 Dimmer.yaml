@@ -1,21 +1,22 @@
 blueprint:
-  name: "Zooz ZEN77 S2 Dimmer"
+  name: "Zooz ZEN77 and ZEN72 Dimmer"
   author: gregmac
   homeassistant: { min_version: 2023.3.1 }
   domain: automation
   description: >
-    Setup actions for all the different key press combinations on the Zooz ZEN77 S2 700-series dimmer.
+    Setup actions for all the different key press combinations on the Zooz ZEN77 S2 700-series dimmer
+    and ZEN72 Dimmer.
 
 
     Other features:
 
-    * Local physical control can be enable/disabled
+    * Local physical control can be enable/disabled (parameter 15)
 
     * Configures important device settings:
 
       * Enables scene control (parameter 13)
 
-      * Disables paddle programming mode (parameter 17, only on firmware 10.0+).
+      * Disables paddle programming mode (parameter 26, only on firmware 10.0+).
 
   input:
     device_id:
@@ -25,9 +26,13 @@ blueprint:
         Note that the "Scene Control" parameter will be enabled on this device (triggered by it coming online).
       selector:
         device:
-          integration: zwave_js
-          manufacturer: Zooz
-          model: ZEN77
+          filter:
+            - manufacturer: Zooz
+              model: ZEN77
+            - manufacturer: Zooz
+              model: ZEN72
+            - manufacturer: Zooz
+              model: ZEN72 800LR
           multiple: false
 
     local_control:
@@ -44,7 +49,6 @@ blueprint:
               value: '1'
             - label: Physical paddle control disabled (control via Z-Wave only)
               value: '0'
-
 
     button_1_1x:      { name: "Paddle Up press 1x",   default: [], selector: { action: {} }, description: "Action to run when the button is pressed one time. Default: Turn on load." }
     button_1_2x:      { name: "Paddle Up press 2x",   default: [], selector: { action: {} }, description: "Action to run when the button is pressed two times." }
@@ -67,6 +71,7 @@ max_exceeded: silent
 
 variables:
   # docs: https://www.support.getzooz.com/kb/article/549-zen76-s2-on-off-switch-700-advanced-settings/
+  #       https://www.support.getzooz.com/kb/article/538-zen72-dimmer-switch-advanced-settings/
   const_scene_control_param: 13
   const_scene_control_enable: 1
   const_local_control_param: 15
