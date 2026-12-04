@@ -107,12 +107,12 @@ action:
       entity_id: "{{ this.entity_id }}"
 
   - parallel:
-      - { action: zwave_js.set_config_parameter, target: { device_id: !input devices_zen32 }, data: { parameter: 11, value: "{{ brightness }}" } }
-      - { action: zwave_js.set_config_parameter, target: { device_id: !input devices_zen32 }, data: { parameter: 12, value: "{{ brightness }}" } }
-      - { action: zwave_js.set_config_parameter, target: { device_id: !input devices_zen32 }, data: { parameter: 13, value: "{{ brightness }}" } }
-      - { action: zwave_js.set_config_parameter, target: { device_id: !input devices_zen32 }, data: { parameter: 14, value: "{{ brightness }}" } }
-      - { action: zwave_js.set_config_parameter, target: { device_id: !input devices_zen32 }, data: { parameter: 15, value: "{{ brightness }}" } }
+      - { action: zwave_js.set_config_parameter, continue_on_error: true, target: { device_id: !input devices_zen32 }, data: { parameter: 11, value: "{{ brightness }}" } }
+      - { action: zwave_js.set_config_parameter, continue_on_error: true, target: { device_id: !input devices_zen32 }, data: { parameter: 12, value: "{{ brightness }}" } }
+      - { action: zwave_js.set_config_parameter, continue_on_error: true, target: { device_id: !input devices_zen32 }, data: { parameter: 13, value: "{{ brightness }}" } }
+      - { action: zwave_js.set_config_parameter, continue_on_error: true, target: { device_id: !input devices_zen32 }, data: { parameter: 14, value: "{{ brightness }}" } }
+      - { action: zwave_js.set_config_parameter, continue_on_error: true, target: { device_id: !input devices_zen32 }, data: { parameter: 15, value: "{{ brightness }}" } }
 
-      - { action: zwave_js.set_config_parameter, target: { device_id: !input devices_zen76 }, data: { parameter: 15, value: "{{ brightness }}" } }
+      - { action: zwave_js.set_config_parameter, continue_on_error: true, target: { device_id: !input devices_zen76 }, data: { parameter: 15, value: "{{ brightness }}" } }
 
-      - { action: zwave_js.set_config_parameter, target: { device_id: !input devices_zen77 }, data: { parameter: 24, value: "{{ brightness }}" } }
+      - { action: zwave_js.set_config_parameter, continue_on_error: true, target: { device_id: !input devices_zen77 }, data: { parameter: 24, value: "{{ brightness }}" } }

@@ -93,6 +93,7 @@ action:
         sequence:
           - alias: "zwavejs: Enable scene control"
             action: zwave_js.set_config_parameter
+            continue_on_error: true
             target: { device_id: !input device_id }
             data: { parameter: "{{ const_scene_control_param }}", value: "{{ const_scene_control_enable }}" }
 
@@ -109,6 +110,7 @@ action:
             then:
               - alias: "zwavejs: Setup local control"
                 action: zwave_js.set_config_parameter
+                continue_on_error: true
                 target: { device_id: !input device_id }
                 data: { parameter: "{{ const_local_control_param }}", value: !input local_control }
 

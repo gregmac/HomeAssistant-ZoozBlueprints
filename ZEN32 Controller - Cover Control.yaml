@@ -216,11 +216,13 @@ action:
                 sequence: 
                   - parallel: 
                       - alias: Set ZEN32 indicator LED color
-                        action: zwave_js.set_config_parameter 
+                        action: zwave_js.set_config_parameter
+                        continue_on_error: true
                         target: { device_id: !input device_id }
                         data: { parameter: "{{ led_indicator_color_param }}", value: !input all_closed_color }
                       - alias: Set ZEN32 indicator LED mode
-                        action: zwave_js.set_config_parameter 
+                        action: zwave_js.set_config_parameter
+                        continue_on_error: true
                         target: { device_id: !input device_id }
                         data: { parameter: "{{ led_indicator_mode_param }}", value: "{{ all_closed_led_mode }}" }
 
@@ -229,11 +231,13 @@ action:
                 sequence:
                   - parallel: 
                     - alias: Set ZEN32 indicator LED color
-                      action: zwave_js.set_config_parameter 
+                      action: zwave_js.set_config_parameter
+                      continue_on_error: true
                       target: {device_id: !input device_id}
                       data: { parameter: "{{ led_indicator_color_param }}", value: !input any_open_color }
                     - alias: Set ZEN32 indicator LED mode
                       action: zwave_js.set_config_parameter
+                      continue_on_error: true
                       target: { device_id: !input device_id }
                       data: { parameter: '{{ led_indicator_mode_param }}', value: '{{ any_open_led_mode }}' }
 

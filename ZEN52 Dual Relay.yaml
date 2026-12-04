@@ -92,6 +92,7 @@ action:
           # enable scene control
           - alias: "zwavejs: Enable scene control"
             action: zwave_js.set_config_parameter
+            continue_on_error: true
             target: { device_id: !input device_id }
             data: { parameter: 16, value: 1 }
 
@@ -102,6 +103,7 @@ action:
             then:
               - alias: "zwavejs: Setup local control for relay1"
                 action: zwave_js.set_config_parameter
+                continue_on_error: true
                 target: { device_id: !input device_id }
                 data: { parameter: 17, value: !input local_control_1 }
           - if:
@@ -110,6 +112,7 @@ action:
             then:
               - alias: "zwavejs: Setup local control for relay2"
                 action: zwave_js.set_config_parameter
+                continue_on_error: true
                 target: { device_id: !input device_id }
                 data: { parameter: 18, value: !input local_control_2 }
 

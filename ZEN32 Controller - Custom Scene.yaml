@@ -345,11 +345,13 @@ action:
                 sequence: 
                   - parallel: 
                       - alias: Set ZEN32 indicator LED color
-                        action: zwave_js.set_config_parameter 
+                        action: zwave_js.set_config_parameter
+                        continue_on_error: true
                         target: { device_id: !input device_id }
                         data: { parameter: "{{ led_indicator_color_param }}", value: !input scene_active_color }
                       - alias: Set ZEN32 indicator LED state
-                        action: zwave_js.set_config_parameter 
+                        action: zwave_js.set_config_parameter
+                        continue_on_error: true
                         target: { device_id: !input device_id }
                         data: { parameter: "{{ led_indicator_mode_param }}", value: "{{ scene_active_led_mode }}" }
 
@@ -358,11 +360,13 @@ action:
                 sequence:
                   - parallel: 
                       - alias: Set ZEN32 indicator LED color
-                        action: zwave_js.set_config_parameter 
+                        action: zwave_js.set_config_parameter
+                        continue_on_error: true
                         target: { device_id: !input device_id }
                         data: { parameter: "{{ led_indicator_color_param }}", value: !input any_on_color }
                       - alias: Turn on ZEN32 indicator LED
-                        action: zwave_js.set_config_parameter 
+                        action: zwave_js.set_config_parameter
+                        continue_on_error: true
                         target: { device_id: !input device_id }
                         data: { parameter: "{{ led_indicator_mode_param }}", value: "{{ any_on_led_mode }}" }
 
@@ -371,11 +375,13 @@ action:
                 sequence:
                   - parallel: 
                     - alias: Set ZEN32 indicator LED color
-                      action: zwave_js.set_config_parameter 
+                      action: zwave_js.set_config_parameter
+                      continue_on_error: true
                       target: {device_id: !input device_id}
                       data: { parameter: "{{ led_indicator_color_param }}", value: !input all_off_color }
                     - alias: Turn on ZEN32 indicator LED
                       action: zwave_js.set_config_parameter
+                      continue_on_error: true
                       target: { device_id: !input device_id }
                       data: { parameter: '{{ led_indicator_mode_param }}', value: '{{ all_off_led_mode }}' }
 
