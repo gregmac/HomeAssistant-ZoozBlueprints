@@ -290,10 +290,14 @@ action:
             )
           }}
     then:
-      - alias: Set ZEN32 indicator LED state
-        action: zwave_js.set_config_parameter 
-        target: { device_id: !input device_id }
-        data: { parameter: "{{ relay_led_indicator_mode_param }}", value: "{{ const_led_mode_always_off if  local_switch_cur_state == 'on' else const_led_mode_always_on }}" }
+      - if:
+          - condition: template
+            value_template: "{{ relay_led_indicator_mode_param | string | length > 0 }}"
+        then:
+          - alias: Set ZEN32 indicator LED state
+            action: zwave_js.set_config_parameter 
+            target: { device_id: !input device_id }
+            data: { parameter: "{{ relay_led_indicator_mode_param }}", value: "{{ const_led_mode_always_off if  local_switch_cur_state == 'on' else const_led_mode_always_on }}" }
 
   - alias: "Initializing, or led input changed"
     if:
