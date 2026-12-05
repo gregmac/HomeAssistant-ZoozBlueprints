@@ -319,32 +319,32 @@ action:
           - if:
               - { condition: template, value_template: "{%- if led_5 -%}{{true}}{%- endif -%}" }
             then:
-              - { action: zwave_js.set_config_parameter, target: { device_id: !input device_id }, data: { parameter: "{{ const_scene5_led_color_param }}", value: "{{ led_5_color }}" } }
-              - { action: zwave_js.set_config_parameter, target: { device_id: !input device_id }, data: { parameter: "{{ const_scene5_led_mode_param }}", value: "{{ led_5_led_mode }}" } }
+              - { action: zwave_js.set_config_parameter, target: { device_id: !input device_id }, data: { parameter: "{{ const_led_color_scene5_param }}", value: "{{ led_5_color }}" } }
+              - { action: zwave_js.set_config_parameter, target: { device_id: !input device_id }, data: { parameter: "{{ const_led_mode_scene5_param }}", value: "{{ led_5_led_mode }}" } }
 
           - if:
               - { condition: template, value_template: "{%- if led_1 -%}{{true}}{%- endif -%}" }
             then:
-              - { action: zwave_js.set_config_parameter, target: { device_id: !input device_id }, data: { parameter: "{{ const_scene1_led_color_param }}", value: "{{ led_1_color }}" } }
-              - { action: zwave_js.set_config_parameter, target: { device_id: !input device_id }, data: { parameter: "{{ const_scene1_led_mode_param }}", value: "{{ led_1_led_mode }}" } }
+              - { action: zwave_js.set_config_parameter, target: { device_id: !input device_id }, data: { parameter: "{{ const_led_color_scene1_param }}", value: "{{ led_1_color }}" } }
+              - { action: zwave_js.set_config_parameter, target: { device_id: !input device_id }, data: { parameter: "{{ const_led_mode_scene1_param }}", value: "{{ led_1_led_mode }}" } }
 
           - if:
               - { condition: template, value_template: "{%- if led_2 -%}{{true}}{%- endif -%}" }
             then:
-              - { action: zwave_js.set_config_parameter, target: { device_id: !input device_id }, data: { parameter: "{{ const_scene2_led_color_param }}", value: "{{ led_2_color }}" } }
-              - { action: zwave_js.set_config_parameter, target: { device_id: !input device_id }, data: { parameter: "{{ const_scene2_led_mode_param }}", value: "{{ led_2_led_mode }}" } }
+              - { action: zwave_js.set_config_parameter, target: { device_id: !input device_id }, data: { parameter: "{{ const_led_color_scene2_param }}", value: "{{ led_2_color }}" } }
+              - { action: zwave_js.set_config_parameter, target: { device_id: !input device_id }, data: { parameter: "{{ const_led_mode_scene2_param }}", value: "{{ led_2_led_mode }}" } }
 
           - if:
               - { condition: template, value_template: "{%- if led_3 -%}{{true}}{%- endif -%}" }
             then:
-              - { action: zwave_js.set_config_parameter, target: { device_id: !input device_id }, data: { parameter: "{{ const_scene3_led_color_param }}", value: "{{ led_3_color }}" } }
-              - { action: zwave_js.set_config_parameter, target: { device_id: !input device_id }, data: { parameter: "{{ const_scene3_led_mode_param }}", value: "{{ led_3_led_mode }}" } }
+              - { action: zwave_js.set_config_parameter, target: { device_id: !input device_id }, data: { parameter: "{{ const_led_color_scene3_param }}", value: "{{ led_3_color }}" } }
+              - { action: zwave_js.set_config_parameter, target: { device_id: !input device_id }, data: { parameter: "{{ const_led_mode_scene3_param }}", value: "{{ led_3_led_mode }}" } }
 
           - if:
               - { condition: template, value_template: "{%- if led_4 -%}{{true}}{%- endif -%}" }
             then:
-              - { action: zwave_js.set_config_parameter, target: { device_id: !input device_id }, data: { parameter: "{{ const_scene4_led_color_param }}", value: "{{ led_4_color }}" } }
-              - { action: zwave_js.set_config_parameter, target: { device_id: !input device_id }, data: { parameter: "{{ const_scene4_led_mode_param }}", value: "{{ led_4_led_mode }}" } }
+              - { action: zwave_js.set_config_parameter, target: { device_id: !input device_id }, data: { parameter: "{{ const_led_color_scene4_param }}", value: "{{ led_4_color }}" } }
+              - { action: zwave_js.set_config_parameter, target: { device_id: !input device_id }, data: { parameter: "{{ const_led_mode_scene4_param }}", value: "{{ led_4_led_mode }}" } }
 
   - alias: "Local control via non-default button"
     if:
