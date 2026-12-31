@@ -60,7 +60,7 @@ trigger:
 action:
   - variables:
       #button_id: '{{ trigger.event.data.property_key_name }}'
-      scene_id: "{{ trigger.event.data.label if ('event' in trigger) }}"
+      scene_id: "{{ 'Scene ' ~ trigger.event.data.property_key if ('event' in trigger) }}"
       event_action: "{{ trigger.event.data.value if ('event' in trigger)  }}"
   - choose:
       # initialize
