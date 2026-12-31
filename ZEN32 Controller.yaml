@@ -354,7 +354,7 @@ action:
             local_control_via_zwave
             and ('event' in trigger)
             and trigger.event.data.value == 'KeyPressed'
-            and trigger.event.data.label == local_control
+            and ('Scene ' ~ trigger.event.data.property_key) == local_control
           }}
     then:
       # support either light or relay
